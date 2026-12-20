@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKP Sunlife Hotel | Transit Guide</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP/KR/TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1e3a5f',
+            navyDark: '#152945',
+            kuko: '#f07e19',
+            nanakuma: '#009c6d',
+            jr: '#2563eb',
+            shinkansen: '#0284c7',
+            sonic: '#dc2626',
+            bus: '#475569',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans TC', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Hide scrollbars cleanly for horizontal pill rows */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth modal animation */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+
+    /* Timeline connector line */
+    .timeline-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 34px;
+      bottom: -10px;
+      width: 2px;
+      background-color: #e2e8f0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-[#1e3a5f] text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Hotel Branding -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <!-- Hotel / Pin Icon -->
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4a2 2 0 012-2h2a2 2 0 012 2v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight" id="ui-hotel-name">TKP Sunlife Hotel</h1>
+          <p class="text-[11px] sm:text-xs text-slate-200 leading-tight" id="ui-hotel-subtitle">Transit Guide • TKPサンライフホテル</p>
+        </div>
+      </div>
+
+      <!-- 4-Language Switcher Pill Toggle -->
+      <div class="inline-flex bg-white/10 p-1 rounded-full self-start sm:self-auto" role="group" aria-label="Language switcher">
+        <button data-lang="en" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150">EN</button>
+        <button data-lang="ja" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150">JP</button>
+        <button data-lang="ko" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150">KO</button>
+        <button data-lang="zh" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150">ZH</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7">
+    <!-- Hero Helper Banner -->
+    <div class="mb-5 bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900" id="ui-hero-title">Where would you like to go?</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5" id="ui-hero-desc">Tap any destination card for step-by-step routes, fares, and Japanese stop names to show drivers or staff.</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-100 px-3 py-2 rounded-xl shrink-0">
+        <svg class="w-4 h-4 text-[#1e3a5f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+          <circle cx="12" cy="11" r="2" />
+        </svg>
+        <span>Hakataeki-higashi, Fukuoka</span>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="mb-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- Destination Card Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="destination-grid">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-8 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-5 text-center sm:text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <span class="font-semibold text-slate-700" id="ui-footer-updated">Last updated: Dec 2026</span>
+        <span class="mx-1.5">•</span>
+        <span id="ui-footer-hotel">TKP Sunlife Hotel (TKPサンライフホテル)</span>
+      </div>
+      <p id="ui-footer-note">Please verify the latest fares and timetables before departure.</p>
+    </div>
+  </footer>
+
+  <!-- Route Detail Modal -->
+  <div id="route-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" aria-modal="true" role="dialog">
+    <div class="bg-white w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-modal">
+      <!-- Modal Header -->
+      <div class="bg-[#1e3a5f] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
+        <div>
+          <span id="modal-category-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full mb-1.5">Category</span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold leading-snug">Destination</h3>
+          <p id="modal-jp-subtitle" class="text-xs text-slate-200 mt-0.5">日本語名</p>
+        </div>
+        <button id="modal-close-btn" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors shrink-0" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Route Option Tabs (Shown when >1 route) -->
+      <div id="modal-tabs-container" class="px-5 pt-4 pb-2 bg-slate-50 border-b border-slate-200 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-5 overflow-y-auto flex-1 bg-white" id="modal-body">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA & LOGIC
+       Easy-to-edit JSON structure for hotel staff to update
+       fares, platforms, or timetables.
+       ========================================================= -->
+  <script>
+    // 1. UI Translations (EN / JP / KO / ZH)
+    const UI_TEXT = {
+      en: {
+        hotelName: "TKP Sunlife Hotel",
+        hotelSubtitle: "Transit Guide • TKPサンライフホテル",
+        heroTitle: "Where would you like to go?",
+        heroDesc: "Tap any destination card for step-by-step routes, fares, and Japanese stop names to show drivers or staff.",
+        categories: {
+          all: "All",
+          airport: "Airport",
+          sightseeing: "Sightseeing",
+          shopping: "Shopping & Events",
+          daytrips: "Day Trips"
+        },
+        routesCount: (n) => n === 1 ? "1 route" : `${n} routes`,
+        fastestLabel: "Fastest",
+        cheapestLabel: "Cheapest",
+        directLabel: "Direct",
+        totalTime: "Total Time",
+        totalFare: "Total Fare",
+        walk: "Walk",
+        ride: "Ride",
+        transfer: "Transfer",
+        min: "min",
+        approx: "~",
+        optionLabel: "Option",
+        openMaps: "Open Start Point in Google Maps",
+        close: "Close",
+        lastUpdated: "Last updated: Dec 2026",
+        footerNote: "Please verify the latest fares and timetables before departure.",
+        showStaffNote: "Show the Japanese stop names below to drivers or station staff if needed."
+      },
+      ja: {
+        hotelName: "TKPサンライフホテル",
+        hotelSubtitle: "周辺アクセスガイド • Hakata, Fukuoka",
+        heroTitle: "どちらへ行かれますか？",
+        heroDesc: "目的地カードをタップすると、所要時間・運賃・乗り場までのルートをご確認いただけます。",
+        categories: {
+          all: "すべて",
+          airport: "空港",
+          sightseeing: "観光",
+          shopping: "買物・イベント",
+          daytrips: "日帰り旅行"
+        },
+        routesCount: (n) => `${n}ルート`,
+        fastestLabel: "最速",
+        cheapestLabel: "最安",
+        directLabel: "直行",
+        totalTime: "所要時間",
+        totalFare: "合計運賃",
+        walk: "徒歩",
+        ride: "乗車",
+        transfer: "乗換",
+        min: "分",
+        approx: "約",
+        optionLabel: "ルート",
+        openMaps: "出発地点をGoogleマップで開く",
+        close: "閉じる",
+        lastUpdated: "最終更新: 2026年12月",
+        footerNote: "ご出発前に最新の運賃および時刻表をご確認ください。",
+        showStaffNote: "必要に応じて、下記の日本語の駅名・バス停名を運転手や駅員へご提示ください。"
+      },
+      ko: {
+        hotelName: "TKP 선라이프 호텔",
+        hotelSubtitle: "교통 가이드 • TKPサンライフホテル",
+        heroTitle: "어디로 이동하시나요?",
+        heroDesc: "목적지 카드를 탭하면 단계별 경로, 요금 및 기사님께 보여드릴 일본어 정류장 이름을 볼 수 있습니다.",
+        categories: {
+          all: "전체",
+          airport: "공항",
+          sightseeing: "관광",
+          shopping: "쇼핑·이벤트",
+          daytrips: "당일치기"
+        },
+        routesCount: (n) => `${n}개 경로`,
+        fastestLabel: "최단 시간",
+        cheapestLabel: "최저 요금",
+        directLabel: "직행",
+        totalTime: "총 소요 시간",
+        totalFare: "총 요금",
+        walk: "도보",
+        ride: "탑승",
+        transfer: "환승",
+        min: "분",
+        approx: "약 ",
+        optionLabel: "경로",
+        openMaps: "Google 지도에서 출발지 열기",
+        close: "닫기",
+        lastUpdated: "최종 업데이트: 2026년 12월",
+        footerNote: "출발 전 최신 요금 및 시간표를 확인해 주세요.",
+        showStaffNote: "필요 시 아래의 일본어 역명/정류장명을 기사님이나 역무원에게 보여주세요."
+      },
+      zh: {
+        hotelName: "TKP Sunlife 飯店",
+        hotelSubtitle: "交通指南 • TKPサンライフホテル",
+        heroTitle: "請問您想去哪裡？",
+        heroDesc: "點擊任一目的地卡片，即可查看詳細路線、車資，以及方便出示給司機或站務人員的日文站名。",
+        categories: {
+          all: "全部",
+          airport: "機場",
+          sightseeing: "觀光",
+          shopping: "購物・活動",
+          daytrips: "一日遊"
+        },
+        routesCount: (n) => `${n} 條路線`,
+        fastestLabel: "最快",
+        cheapestLabel: "最便宜",
+        directLabel: "直達",
+        totalTime: "總時間",
+        totalFare: "總車資",
+        walk: "步行",
+        ride: "搭乘",
+        transfer: "轉乘",
+        min: "分鐘",
+        approx: "約 ",
+        optionLabel: "路線",
+        openMaps: "在 Google 地圖中開啟出發地",
+        close: "關閉",
+        lastUpdated: "最後更新：2026年12月",
+        footerNote: "出發前請再次確認最新車資與時刻表。",
+        showStaffNote: "如有需要，可將下方日文站名／巴士站名出示給司機或站務人員。"
+      }
+    };
+
+    // 2. Transit Line Styles
+    const LINE_STYLES = {
+      kuko: { bg: "#f07e19", text: "#ffffff" },
+      nanakuma: { bg: "#009c6d", text: "#ffffff" },
+      jr: { bg: "#2563eb", text: "#ffffff" },
+      shinkansen: { bg: "#0284c7", text: "#ffffff" },
+      sonic: { bg: "#dc2626", text: "#ffffff" },
+      bus: { bg: "#475569", text: "#ffffff" }
+    };
+
+    // 3. Departure Point Google Maps URLs
+    const START_POINTS = {
+      hakata_station: "https://www.google.com/maps/search/?api=1&query=Hakata+Station+Fukuoka",
+      hakata_chikushi: "https://www.google.com/maps/search/?api=1&query=Hakata+Station+Chikushi+Exit+Fukuoka",
+      hakata_hakata_exit: "https://www.google.com/maps/search/?api=1&query=Hakata+Station+Hakata+Exit+Fukuoka",
+      bus_terminal_6: "https://www.google.com/maps/search/?api=1&query=Hakata+Bus+Terminal+1F+Fukuoka",
+      bus_terminal_11: "https://www.google.com/maps/search/?api=1&query=Hakata+Bus+Terminal+1F+Fukuoka"
+    };
+
+    // 4. Destinations & Route Data (All 9 Destinations)
+    const DESTINATIONS = [
+      {
+        id: "fukuoka-airport-domestic",
+        category: "airport",
+        jpName: "福岡空港(国内線)",
+        name: {
+          en: "Fukuoka Airport (Domestic)",
+          ja: "福岡空港（国内線）",
+          ko: "후쿠오카 공항 (국내선)",
+          zh: "福岡機場（國內線）"
+        },
+        routes: [
+          {
+            id: "dom-subway",
+            badges: ["fastest", "direct"],
+            totalTimeText: "7",
+            totalFareText: "¥260",
+            mapsUrl: START_POINTS.hakata_station,
+            label: {
+              en: "Subway Kuko Line",
+              ja: "地下鉄空港線",
+              ko: "지하철 공항선",
+              zh: "地鐵機場線"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to Hakata Station", ja: "博多駅まで徒歩", ko: "하카타역까지 도보", zh: "步行至博多站" }, jpSub: "博多駅" },
+              { type: "ride", line: "kuko", lineName: { en: "Subway Kuko Line (K)", ja: "地下鉄空港線 (K)", ko: "지하철 공항선 (K)", zh: "地鐵機場線 (K)" }, time: "5", fare: "¥260" },
+              { type: "arrive", detail: { en: "Fukuoka Airport (Domestic)", ja: "福岡空港駅（国内線）", ko: "후쿠오카 공항역 (국내선)", zh: "福岡機場站（國內線）" }, jpSub: "福岡空港駅" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "fukuoka-airport-intl",
+        category: "airport",
+        jpName: "福岡空港(国際線)",
+        name: {
+          en: "Fukuoka Airport (International)",
+          ja: "福岡空港（国際線）",
+          ko: "후쿠오카 공항 (국제선)",
+          zh: "福岡機場（國際線）"
+        },
+        routes: [
+          {
+            id: "intl-bus",
+            badges: ["direct"],
+            totalTimeText: "17",
+            totalFareText: "¥400",
+            mapsUrl: START_POINTS.hakata_chikushi,
+            label: {
+              en: "Direct Nishitetsu Bus",
+              ja: "西鉄バス（直行）",
+              ko: "니시테츠 버스 (직행)",
+              zh: "西鐵巴士（直達）"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to Hakata Station (Chikushi Exit side)", ja: "博多駅（筑紫口側）まで徒歩", ko: "하카타역(치쿠시구치 쪽)까지 도보", zh: "步行至博多站（筑紫口側）" }, jpSub: "博多駅(筑紫口側)" },
+              { type: "ride", line: "bus", lineName: { en: "Nishitetsu Bus [Direct to Int'l Terminal]", ja: "西鉄バス［福岡空港国際線直行］", ko: "니시테츠 버스 [국제선 직행]", zh: "西鐵巴士［直達國際線航廈］" }, time: "15", fare: "¥400" },
+              { type: "arrive", detail: { en: "Fukuoka Airport (International)", ja: "福岡空港（国際線）", ko: "후쿠오카 공항 (국제선)", zh: "福岡機場（國際線）" }, jpSub: "福岡空港(国際線)" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "lalaport-fukuoka",
+        category: "shopping",
+        jpName: "ららぽーと福岡",
+        name: {
+          en: "LaLaport Fukuoka",
+          ja: "ららぽーと福岡",
+          ko: "라라포트 후쿠오카",
+          zh: "LaLaport 福岡"
+        },
+        routes: [
+          {
+            id: "lala-bus",
+            badges: ["direct"],
+            totalTimeText: "22",
+            totalFareText: "¥240",
+            mapsUrl: START_POINTS.hakata_chikushi,
+            label: {
+              en: "Direct Bus (Line L)",
+              ja: "西鉄バス（系統L系列）",
+              ko: "니시테츠 버스 (L계열)",
+              zh: "西鐵巴士（L系列路線）"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to Hakata Station Chikushi Exit", ja: "博多駅筑紫口まで徒歩", ko: "하카타역 치쿠시구치까지 도보", zh: "步行至博多站筑紫口" }, jpSub: "博多駅筑紫口" },
+              { type: "ride", line: "bus", lineName: { en: "Nishitetsu Bus [Line L series]", ja: "西鉄バス［系統L系列］", ko: "니시테츠 버스 [L계열]", zh: "西鐵巴士［系統L系列］" }, time: "20", fare: "¥240" },
+              { type: "arrive", detail: { en: "LaLaport Fukuoka", ja: "ららぽーと福岡", ko: "라라포트 후쿠오카", zh: "LaLaport 福岡" }, jpSub: "ららぽーと福岡" }
+            ]
+          },
+          {
+            id: "lala-jr",
+            badges: ["cheapest"],
+            totalTimeText: "32",
+            totalFareText: "¥200",
+            mapsUrl: START_POINTS.hakata_station,
+            label: {
+              en: "JR Train",
+              ja: "JR鹿児島本線",
+              ko: "JR 가고시마 본선",
+              zh: "JR 鹿兒島本線"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to JR Hakata Station", ja: "JR博多駅まで徒歩", ko: "JR 하카타역까지 도보", zh: "步行至 JR 博多站" }, jpSub: "JR博多駅" },
+              { type: "ride", line: "jr", lineName: { en: "JR Kagoshima Main Line", ja: "JR鹿児島本線", ko: "JR 가고시마 본선", zh: "JR 鹿兒島本線" }, time: "15", fare: "¥200" },
+              { type: "station", detail: { en: "Takeshita Station", ja: "竹下駅", ko: "타케시타역", zh: "竹下站" }, jpSub: "竹下駅" },
+              { type: "walk", time: "15", detail: { en: "Walk to LaLaport Fukuoka", ja: "ららぽーと福岡まで徒歩", ko: "라라포트 후쿠오카까지 도보", zh: "步行至 LaLaport 福岡" }, jpSub: "ららぽーと福岡" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "paypay-dome",
+        category: "shopping",
+        jpName: "みずほPayPayドーム福岡",
+        name: {
+          en: "Mizuho PayPay Dome Fukuoka",
+          ja: "みずほPayPayドーム福岡",
+          ko: "미즈호 PayPay 돔 후쿠오카",
+          zh: "Mizuho PayPay 巨蛋福岡"
+        },
+        routes: [
+          {
+            id: "dome-subway",
+            badges: ["fastest"],
+            totalTimeText: "28",
+            totalFareText: "¥260",
+            mapsUrl: START_POINTS.hakata_station,
+            label: {
+              en: "Subway Kuko Line",
+              ja: "地下鉄空港線",
+              ko: "지하철 공항선",
+              zh: "地鐵機場線"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to Hakata Station", ja: "博多駅まで徒歩", ko: "하카타역까지 도보", zh: "步行至博多站" }, jpSub: "博多駅" },
+              { type: "ride", line: "kuko", lineName: { en: "Subway Kuko Line (K)", ja: "地下鉄空港線 (K)", ko: "지하철 공항선 (K)", zh: "地鐵機場線 (K)" }, time: "11", fare: "¥260" },
+              { type: "station", detail: { en: "Tojinmachi Station", ja: "唐人町駅", ko: "토우진마치역", zh: "唐人町站" }, jpSub: "唐人町駅" },
+              { type: "walk", time: "15", detail: { en: "Walk to Mizuho PayPay Dome", ja: "みずほPayPayドーム福岡まで徒歩", ko: "미즈호 PayPay 돔까지 도보", zh: "步行至 Mizuho PayPay 巨蛋" }, jpSub: "みずほPayPayドーム福岡" }
+            ]
+          },
+          {
+            id: "dome-bus-306",
+            badges: [],
+            totalTimeText: "44",
+            totalFareText: "¥260",
+            mapsUrl: START_POINTS.bus_terminal_6,
+            label: {
+              en: "Bus 306",
+              ja: "西鉄バス 306番",
+              ko: "니시테츠 버스 306",
+              zh: "西鐵巴士 306"
+            },
+            steps: [
+              { type: "walk", time: "7", detail: { en: "Walk to Hakata Bus Terminal 1F (Stop 6)", ja: "博多バスターミナル1F（6番のりば）", ko: "하카타 버스터미널 1층 6번 승강장", zh: "博多巴士總站 1F（6號乘車處）" }, jpSub: "博多バスターミナル1F (6番のりば)" },
+              { type: "ride", line: "bus", lineName: { en: "Nishitetsu Bus [306]", ja: "西鉄バス［306］", ko: "니시테츠 버스 [306]", zh: "西鐵巴士［306］" }, time: "30", fare: "¥260" },
+              { type: "station", detail: { en: "PayPay Dome / Kyushu Medical Center / Hilton Fukuoka Sea Hawk", ja: "みずほPayPayドーム前 / 九州医療センター前 / ヒルトン福岡シーホーク前", ko: "PayPay 돔 앞 / 규슈의료센터 앞 / 힐튼 후쿠오카 시호크 앞", zh: "PayPay 巨蛋前 / 九州醫療中心前 / 福岡希爾頓海鷹前" }, jpSub: "みずほPayPayドーム前・九州医療センター前・ヒルトン福岡シーホーク前" },
+              { type: "walk", time: "7", detail: { en: "Walk to destination", ja: "目的地まで徒歩", ko: "목적지까지 도보", zh: "步行至目的地" }, jpSub: "みずほPayPayドーム福岡" }
+            ]
+          },
+          {
+            id: "dome-bus-300",
+            badges: [],
+            totalTimeText: "52",
+            totalFareText: "¥260",
+            mapsUrl: START_POINTS.hakata_hakata_exit,
+            label: {
+              en: "Bus 300 / 301 / 305",
+              ja: "西鉄バス 300・301・305",
+              ko: "버스 300·301·305",
+              zh: "巴士 300・301・305"
+            },
+            steps: [
+              { type: "walk", time: "5", detail: { en: "Walk to Hakata Station (Hakata Exit side)", ja: "博多駅（博多口側）まで徒歩", ko: "하카타역(하카타구치 방면)까지 도보", zh: "步行至博多站（博多口側）" }, jpSub: "博多駅(博多口側)" },
+              { type: "ride", line: "bus", lineName: { en: "Nishitetsu Bus [300・301・305]", ja: "西鉄バス［300・301・305］", ko: "니시테츠 버스 [300·301·305]", zh: "西鐵巴士［300・301・305］" }, time: "40", fare: "¥260" },
+              { type: "station", detail: { en: "PayPay Dome / Kyushu Medical Center / Hilton Fukuoka Sea Hawk", ja: "みずほPayPayドーム前 / 九州医療センター前 / ヒルトン福岡シーホーク前", ko: "PayPay 돔 앞 / 규슈의료센터 앞 / 힐튼 후쿠오카 시호크 앞", zh: "PayPay 巨蛋前 / 九州醫療中心前 / 福岡希爾頓海鷹前" }, jpSub: "みずほPayPayドーム前・九州医療センター前・ヒルトン福岡シーホーク前" },
+              { type: "walk", time: "7", detail: { en: "Walk to destination", ja: "目的地まで徒歩", ko: "목적지까지 도보", zh: "步行至目的地" }, jpSub: "みずほPayPayドーム福岡" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "dazaifu-tenmangu",
+        category: "daytrips",
+        jpName: "太宰府天満宮",
+        name: {
+          en: "Dazaifu Tenmangu",
+          ja: "太宰府天満宮",
+          ko: "다자이후 텐만구",
+          zh: "太宰府天滿宮"
+        },
+        routes: [
+          {
+            id: "dazaifu-train",
+            badges: ["cheapest", "fastest"],
+            totalTimeText: "46",
+            totalFareText: "¥630",
+            mapsUrl: START_POINTS.hakata_station,
+            label: {
+              en: "Subway + Nishitetsu Train",
+              ja: "地下鉄＋西鉄電車",
+              ko: "지하철 + 니시테츠 전철",
+              zh: "地鐵＋西鐵電車"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to Hakata Station", ja: "博多駅まで徒歩", ko: "하카타역까지 도보", zh: "步行至博多站" }, jpSub: "博多駅" },
+              { type: "ride", line: "nanakuma", lineName: { en: "Subway Nanakuma Line (N)", ja: "地下鉄七隈線 (N)", ko: "지하철 나나쿠마선 (N)", zh: "地鐵七隈線 (N)" }, time: "7", fare: "¥210" },
+              { type: "transfer", detail: { en: "Transfer at Yakuin Station", ja: "薬院駅で乗換", ko: "야쿠인역에서 환승", zh: "於藥院站轉乘" }, jpSub: "薬院駅" },
+              { type: "ride", line: "jr", lineName: { en: "Nishitetsu Tenjin-Omuta Line", ja: "西鉄天神大牟田線（二日市で太宰府線に乗換）", ko: "니시테츠 텐진오무타선 (후츠카이치역에서 환승)", zh: "西鐵天神大牟田線（於二日市轉乘太宰府線）" }, time: "35", fare: "¥420" },
+              { type: "station", detail: { en: "Dazaifu Station", ja: "太宰府駅", ko: "다자이후역", zh: "太宰府站" }, jpSub: "太宰府駅" },
+              { type: "walk", time: "1–2", detail: { en: "Walk to Dazaifu Tenmangu", ja: "太宰府天満宮まで徒歩", ko: "다자이후 텐만구까지 도보", zh: "步行至太宰府天滿宮" }, jpSub: "太宰府天満宮" }
+            ]
+          },
+          {
+            id: "dazaifu-bus",
+            badges: ["direct"],
+            totalTimeText: "52",
+            totalFareText: "¥800",
+            mapsUrl: START_POINTS.bus_terminal_11,
+            label: {
+              en: 'Direct Bus "Tabito"',
+              ja: '直行バス「旅人」',
+              ko: '직행 버스 "타비토"',
+              zh: '直達巴士「旅人」'
+            },
+            note: {
+              en: "Reservations are not available (first-come, first-served).",
+              ja: "※予約は不可能です（先着順）。",
+              ko: "※예약은 불가능합니다 (선착순).",
+              zh: "※無法預約（先到先得）。"
+            },
+            steps: [
+              { type: "walk", time: "7", detail: { en: "Walk to Hakata Bus Terminal (Stop 11)", ja: "博多バスターミナル（11番のりば）", ko: "하카타 버스터미널 (11번 승강장)", zh: "博多巴士總站（11號乘車處）" }, jpSub: "博多バスターミナル (11番のりば)" },
+              { type: "ride", line: "bus", lineName: { en: 'Dazaifu Sightseeing Bus "Tabito" 「旅人」', ja: "太宰府観光バス「旅人」", ko: "다자이후 관광버스 「타비토」", zh: "太宰府觀光巴士「旅人」" }, time: "40", fare: "¥800" },
+              { type: "station", detail: { en: "Dazaifu Ekimae (Station Front)", ja: "太宰府駅前", ko: "다자이후역 앞", zh: "太宰府站前" }, jpSub: "太宰府駅前" },
+              { type: "walk", time: "5", detail: { en: "Walk to Dazaifu Tenmangu", ja: "太宰府天満宮まで徒歩", ko: "다자이후 텐만구까지 도보", zh: "步行至太宰府天滿宮" }, jpSub: "太宰府天満宮" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "fukuoka-tower",
+        category: "sightseeing",
+        jpName: "福岡タワー",
+        name: {
+          en: "Fukuoka Tower",
+          ja: "福岡タワー",
+          ko: "후쿠오카 타워",
+          zh: "福岡塔"
+        },
+        routes: [
+          {
+            id: "tower-bus",
+            badges: ["direct"],
+            totalTimeText: "42",
+            totalFareText: "¥260",
+            mapsUrl: START_POINTS.bus_terminal_6,
+            label: {
+              en: "Nishitetsu Bus 306",
+              ja: "西鉄バス 306番",
+              ko: "니시테츠 버스 306",
+              zh: "西鐵巴士 306"
+            },
+            steps: [
+              { type: "walk", time: "7", detail: { en: "Walk to Hakata Bus Terminal (Stop 6)", ja: "博多バスターミナル（6番のりば）", ko: "하카타 버스터미널 (6번 승강장)", zh: "博多巴士總站（6號乘車處）" }, jpSub: "博多バスターミナル (6番のりば)" },
+              { type: "ride", line: "bus", lineName: { en: "Nishitetsu Bus [306]", ja: "西鉄バス［306］", ko: "니시테츠 버스 [306]", zh: "西鐵巴士［306］" }, time: "30", fare: "¥260" },
+              { type: "station", detail: { en: "Fukuoka Tower South Exit (TNC Broadcasting Hall)", ja: "福岡タワー南口（TNC放送会館前）", ko: "후쿠오카 타워 남쪽 출구 (TNC 방송회관 앞)", zh: "福岡塔南口（TNC 放送會館前）" }, jpSub: "福岡タワー南口(TNC放送会館前)" },
+              { type: "walk", time: "3–5", detail: { en: "Walk to Fukuoka Tower", ja: "福岡タワーまで徒歩", ko: "후쿠오카 타워까지 도보", zh: "步行至福岡塔" }, jpSub: "福岡タワー" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "mojiko",
+        category: "daytrips",
+        jpName: "門司港",
+        name: {
+          en: "Mojiko",
+          ja: "門司港",
+          ko: "모지코",
+          zh: "門司港"
+        },
+        routes: [
+          {
+            id: "mojiko-shinkansen",
+            badges: ["fastest"],
+            totalTimeText: "38",
+            totalFareText: "¥1,800~",
+            mapsUrl: START_POINTS.hakata_station,
+            label: {
+              en: "Shinkansen",
+              ja: "新幹線",
+              ko: "신칸센",
+              zh: "新幹線"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to JR Hakata Station", ja: "JR博多駅まで徒歩", ko: "JR 하카타역까지 도보", zh: "步行至 JR 博多站" }, jpSub: "JR博多駅" },
+              { type: "ride", line: "shinkansen", lineName: { en: "Shinkansen [Nozomi / Mizuho / Sakura] (Unreserved)", ja: "新幹線［のぞみ・みずほ・さくら］（自由席）", ko: "신칸센 [노조미·미즈호·사쿠라] (자유석)", zh: "新幹線［希望號・瑞穗號・櫻花號］（自由席）" }, time: "20", fare: "¥1,460~" },
+              { type: "transfer", detail: { en: "Transfer at Kokura Station", ja: "小倉駅で乗換", ko: "코쿠라역에서 환승", zh: "於小倉站轉乘" }, jpSub: "小倉駅" },
+              { type: "ride", line: "jr", lineName: { en: "JR Kagoshima Main Line", ja: "JR鹿児島本線", ko: "JR 가고시마 본선", zh: "JR 鹿兒島本線" }, time: "15", fare: "¥340" },
+              { type: "station", detail: { en: "Mojiko Station", ja: "門司港駅", ko: "모지코역", zh: "門司港站" }, jpSub: "門司港駅" },
+              { type: "walk", time: "1", detail: { en: "Walk to Mojiko Retro area", ja: "門司港エリアまで徒歩", ko: "모지코까지 도보", zh: "步行至門司港" }, jpSub: "門司港" }
+            ]
+          },
+          {
+            id: "mojiko-sonic",
+            badges: [],
+            totalTimeText: "63",
+            totalFareText: "¥2,500~",
+            mapsUrl: START_POINTS.hakata_station,
+            label: {
+              en: "Limited Express Sonic",
+              ja: "JR特急ソニック",
+              ko: "JR 특급 소닉",
+              zh: "JR 特急音速號 Sonic"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to JR Hakata Station", ja: "JR博多駅まで徒歩", ko: "JR 하카타역까지 도보", zh: "步行至 JR 博多站" }, jpSub: "JR博多駅" },
+              { type: "ride", line: "sonic", lineName: { en: "JR Limited Express Sonic (Unreserved)", ja: "JR特急ソニック（自由席）", ko: "JR 특급 소닉 (자유석)", zh: "JR 特急音速號 Sonic（自由席）" }, time: "45", fare: "¥2,160~" },
+              { type: "transfer", detail: { en: "Transfer at Kokura Station", ja: "小倉駅で乗換", ko: "코쿠라역에서 환승", zh: "於小倉站轉乘" }, jpSub: "小倉駅" },
+              { type: "ride", line: "jr", lineName: { en: "JR Kagoshima Main Line", ja: "JR鹿児島本線", ko: "JR 가고시마 본선", zh: "JR 鹿兒島本線" }, time: "15", fare: "¥340" },
+              { type: "station", detail: { en: "Mojiko Station", ja: "門司港駅", ko: "모지코역", zh: "門司港站" }, jpSub: "門司港駅" },
+              { type: "walk", time: "1", detail: { en: "Walk to Mojiko Retro area", ja: "門司港エリアまで徒歩", ko: "모지코까지 도보", zh: "步行至門司港" }, jpSub: "門司港" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ohori-park",
+        category: "sightseeing",
+        jpName: "大濠公園",
+        name: {
+          en: "Ohori Park",
+          ja: "大濠公園",
+          ko: "오호리 공원",
+          zh: "大濠公園"
+        },
+        routes: [
+          {
+            id: "ohori-subway",
+            badges: ["direct"],
+            totalTimeText: "13",
+            totalFareText: "¥260",
+            mapsUrl: START_POINTS.hakata_station,
+            label: {
+              en: "Subway Kuko Line",
+              ja: "地下鉄空港線",
+              ko: "지하철 공항선",
+              zh: "地鐵機場線"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to Hakata Station", ja: "博多駅まで徒歩", ko: "하카타역까지 도보", zh: "步行至博多站" }, jpSub: "博多駅" },
+              { type: "ride", line: "kuko", lineName: { en: "Subway Kuko Line (K)", ja: "地下鉄空港線 (K)", ko: "지하철 공항선 (K)", zh: "地鐵機場線 (K)" }, time: "10", fare: "¥260" },
+              { type: "station", detail: { en: "Ohorikoen Station", ja: "大濠公園駅", ko: "오호리 공원역", zh: "大濠公園站" }, jpSub: "大濠公園駅" },
+              { type: "walk", time: "1", detail: { en: "Walk to Ohori Park", ja: "大濠公園まで徒歩", ko: "오호리 공원까지 도보", zh: "步行至大濠公園" }, jpSub: "大濠公園" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "marine-world",
+        category: "sightseeing",
+        jpName: "マリンワールド 海の中道",
+        name: {
+          en: "Marine World Uminonakamichi",
+          ja: "マリンワールド 海の中道",
+          ko: "마린월드 우미노나카미치",
+          zh: "海之中道海洋世界"
+        },
+        routes: [
+          {
+            id: "marine-jr",
+            badges: [],
+            totalTimeText: "36",
+            totalFareText: "¥610",
+            mapsUrl: START_POINTS.hakata_station,
+            label: {
+              en: "JR Train",
+              ja: "JR線",
+              ko: "JR 열차",
+              zh: "JR 電車"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { en: "Walk to Hakata Station", ja: "博多駅まで徒歩", ko: "하카타역까지 도보", zh: "步行至博多站" }, jpSub: "博多駅" },
+              { type: "ride", line: "jr", lineName: { en: "JR Kagoshima Main Line", ja: "JR鹿児島本線", ko: "JR 가고시마 본선", zh: "JR 鹿兒島本線" }, time: "11", fare: "¥270" },
+              { type: "transfer", detail: { en: "Transfer at Kashii Station", ja: "香椎駅で乗換", ko: "카시이역에서 환승", zh: "於香椎站轉乘" }, jpSub: "香椎駅" },
+              { type: "ride", line: "jr", lineName: { en: "JR Train (Kashii Line)", ja: "JR線（香椎線）", ko: "JR 열차", zh: "JR 電車" }, time: "20", fare: "¥340" },
+              { type: "station", detail: { en: "Uminonakamichi Station", ja: "海ノ中道駅", ko: "우미노나카미치역", zh: "海之中道站" }, jpSub: "海ノ中道駅" },
+              { type: "walk", time: "5", detail: { en: "Walk to Marine World", ja: "マリンワールドまで徒歩", ko: "마린월드까지 도보", zh: "步行至海洋世界" }, jpSub: "マリンワールド 海の中道" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // App State
+    let currentLang = "en";
+    let currentCategory = "all";
+    let activeDestinationId = null;
+    let activeRouteIndex = 0;
+
+    // SVG Icons Helper
+    const ICONS = {
+      walk: `<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l2-5 3 2 1 3M10 10l2-1 3 3 2 1M11 10l-2 4"/></svg>`,
+      train: `<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path stroke-linecap="round" d="M5 11h14M9 17l-2 3M15 17l2 3"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>`,
+      bus: `<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path stroke-linecap="round" d="M4 11h16M7 17v2M17 17v2"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>`,
+      transfer: `<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>`,
+      pin: `<svg class="w-4 h-4 text-[#1e3a5f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>`
+    };
+
+    // Helper: Parse numeric value for card summary
+    function parseMinTime(dest) {
+      return Math.min(...dest.routes.map(r => parseInt(r.totalTimeText, 10) || 999));
+    }
+    function parseMinFare(dest) {
+      let best = dest.routes[0];
+      let bestVal = Infinity;
+      for (const r of dest.routes) {
+        const val = parseInt(r.totalFareText.replace(/[^\d]/g, ""), 10) || Infinity;
+        if (val < bestVal) {
+          bestVal = val;
+          best = r;
+        }
+      }
+      return best.totalFareText;
+    }
+
+    function getBadgeStyle(badge) {
+      if (badge === "fastest") return "bg-amber-100 text-amber-800 border border-amber-200";
+      if (badge === "cheapest") return "bg-emerald-100 text-emerald-800 border border-emerald-200";
+      if (badge === "direct") return "bg-sky-100 text-sky-800 border border-sky-200";
+      return "bg-slate-100 text-slate-700";
+    }
+
+    function getBadgeLabel(badge) {
+      const t = UI_TEXT[currentLang];
+      if (badge === "fastest") return t.fastestLabel;
+      if (badge === "cheapest") return t.cheapestLabel;
+      if (badge === "direct") return t.directLabel;
+      return badge;
+    }
+
+    // Update static UI strings & active language button
+    function updateHeaderAndFooter() {
+      const t = UI_TEXT[currentLang];
+      document.getElementById("ui-hotel-name").textContent = t.hotelName;
+      document.getElementById("ui-hotel-subtitle").textContent = t.hotelSubtitle;
+      document.getElementById("ui-hero-title").textContent = t.heroTitle;
+      document.getElementById("ui-hero-desc").textContent = t.heroDesc;
+      document.getElementById("ui-footer-updated").textContent = t.lastUpdated;
+      document.getElementById("ui-footer-note").textContent = t.footerNote;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const isActive = btn.dataset.lang === currentLang;
+        btn.className = isActive
+          ? "lang-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#1e3a5f] shadow-sm transition-all duration-150"
+          : "lang-btn px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all duration-150";
+      });
+    }
+
+    // Render Category Pills
+    function renderCategoryFilters() {
+      const t = UI_TEXT[currentLang];
+      const container = document.getElementById("category-filters");
+      const cats = ["all", "airport", "sightseeing", "shopping", "daytrips"];
+
+      container.innerHTML = cats.map(cat => {
+        const active = cat === currentCategory;
+        return `
+          <button
+            data-cat="${cat}"
+            class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 border ${
+              active
+                ? "bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-sm"
+                : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+            }"
+          >
+            ${t.categories[cat]}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentCategory = btn.dataset.cat;
+          renderCategoryFilters();
+          renderDestinations();
+        });
+      });
+    }
+
+    // Render Destination Cards
+    function renderDestinations() {
+      const t = UI_TEXT[currentLang];
+      const grid = document.getElementById("destination-grid");
+      const list = currentCategory === "all"
+        ? DESTINATIONS
+        : DESTINATIONS.filter(d => d.category === currentCategory);
+
+      grid.innerHTML = list.map(dest => {
+        const minTime = parseMinTime(dest);
+        const minFare = parseMinFare(dest);
+        const routeCount = t.routesCount(dest.routes.length);
+
+        return `
+          <button
+            data-id="${dest.id}"
+            class="dest-card group text-left bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md hover:border-[#1e3a5f]/40 transition-all duration-200 flex flex-col justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                  ${t.categories[dest.category]}
+                </span>
+                <span class="text-[11px] font-medium text-slate-400">
+                  ${routeCount}
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#1e3a5f] transition-colors leading-snug">
+                ${dest.name[currentLang]}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1">${dest.jpName}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
+              <div class="flex items-center gap-1.5 text-slate-700 font-semibold">
+                <svg class="w-4 h-4 text-[#1e3a5f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>
+                </svg>
+                <span>${t.approx}${minTime}${t.min}</span>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold text-[#1e3a5f]">
+                <span>${minFare}</span>
+                <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 group-hover:text-[#1e3a5f] transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".dest-card").forEach(card => {
+        card.addEventListener("click", () => openModal(card.dataset.id));
+      });
+    }
+
+    // Open Route Detail Modal
+    function openModal(destId) {
+      activeDestinationId = destId;
+      activeRouteIndex = 0;
+      renderModalContent();
+      const modal = document.getElementById("route-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("route-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      activeDestinationId = null;
+    }
+
+    // Render Modal Tabs & Step-by-Step Timeline
+    function renderModalContent() {
+      const dest = DESTINATIONS.find(d => d.id === activeDestinationId);
+      if (!dest) return;
+      const t = UI_TEXT[currentLang];
+
+      document.getElementById("modal-category-badge").textContent = t.categories[dest.category];
+      document.getElementById("modal-title").textContent = dest.name[currentLang];
+      document.getElementById("modal-jp-subtitle").textContent = dest.jpName;
+
+      // Tabs
+      const tabsContainer = document.getElementById("modal-tabs-container");
+      if (dest.routes.length > 1) {
+        tabsContainer.classList.remove("hidden");
+        tabsContainer.innerHTML = dest.routes.map((r, idx) => {
+          const isSelected = idx === activeRouteIndex;
+          return `
+            <button
+              data-ridx="${idx}"
+              class="route-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
+                isSelected
+                  ? "bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-sm"
+                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
+              }"
+            >
+              ${t.optionLabel} ${idx + 1}: ${r.label[currentLang]}
+            </button>
+          `;
+        }).join("");
+
+        tabsContainer.querySelectorAll(".route-tab").forEach(tab => {
+          tab.addEventListener("click", () => {
+            activeRouteIndex = parseInt(tab.dataset.ridx, 10);
+            renderModalContent();
+          });
+        });
+      } else {
+        tabsContainer.classList.add("hidden");
+      }
+
+      const route = dest.routes[activeRouteIndex];
+      const badgesHtml = (route.badges || []).map(b => `
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${getBadgeStyle(b)}">
+          ${getBadgeLabel(b)}
+        </span>
+      `).join("");
+
+      const noteHtml = route.note ? `
+        <div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
+          ${route.note[currentLang]}
+        </div>
+      ` : "";
+
+      const stepsHtml = route.steps.map(step => {
+        if (step.type === "walk") {
+          return `
+            <div class="timeline-step relative flex items-start gap-3.5 pb-5">
+              <div class="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 z-10">
+                ${ICONS.walk}
+              </div>
+              <div class="pt-0.5">
+                <div class="text-sm font-semibold text-slate-800">${step.detail[currentLang]}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${step.jpSub}</div>
+                <span class="inline-block mt-1 text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">
+                  ${t.walk} ${step.time}${t.min}
+                </span>
+              </div>
+            </div>
+          `;
+        }
+        if (step.type === "ride") {
+          const style = LINE_STYLES[step.line] || LINE_STYLES.bus;
+          const isBus = step.line === "bus";
+          return `
+            <div class="timeline-step relative flex items-start gap-3.5 pb-5">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 z-10 shadow-sm" style="background:${style.bg}">
+                ${isBus ? ICONS.bus : ICONS.train}
+              </div>
+              <div class="pt-0.5 flex-1">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg shadow-sm" style="background:${style.bg}; color:${style.text}">
+                  ${step.lineName[currentLang]}
+                </span>
+                <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs font-semibold text-slate-700">
+                  <span class="bg-slate-100 px-2 py-0.5 rounded-md">${t.ride} ${step.time}${t.min}</span>
+                  <span class="bg-slate-100 px-2 py-0.5 rounded-md text-[#1e3a5f]">${step.fare}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (step.type === "transfer") {
+          return `
+            <div class="timeline-step relative flex items-start gap-3.5 pb-5">
+              <div class="w-8 h-8 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 z-10">
+                ${ICONS.transfer}
+              </div>
+              <div class="pt-0.5">
+                <span class="text-[11px] font-bold uppercase tracking-wide text-amber-700">${t.transfer}</span>
+                <div class="text-sm font-semibold text-slate-800">${step.detail[currentLang]}</div>
+                <div class="text-xs text-slate-500 mt-0.5">${step.jpSub}</div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="timeline-step relative flex items-start gap-3.5 pb-4">
+            <div class="w-8 h-8 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center shrink-0 z-10">
+              ${ICONS.pin}
+            </div>
+            <div class="pt-0.5">
+              <div class="text-sm font-bold text-slate-900">${step.detail[currentLang]}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${step.jpSub}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("modal-body").innerHTML = `
+        <!-- Summary Header -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-5">
+            <div>
+              <div class="text-[11px] font-medium text-slate-500">${t.totalTime}</div>
+              <div class="text-xl font-bold text-slate-900">${t.approx}${route.totalTimeText}${t.min}</div>
+            </div>
+            <div class="h-8 w-px bg-slate-200"></div>
+            <div>
+              <div class="text-[11px] font-medium text-slate-500">${t.totalFare}</div>
+              <div class="text-xl font-bold text-[#1e3a5f]">${route.totalFareText}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${badgesHtml}</div>
+        </div>
+
+        ${noteHtml}
+
+        <!-- Tip Banner -->
+        <p class="text-[11px] text-slate-500 mb-4 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 16v-4M12 8h.01"/>
+          </svg>
+          <span>${t.showStaffNote}</span>
+        </p>
+
+        <!-- Vertical Step-by-Step Timeline -->
+        <div class="pl-0.5 mb-5">
+          ${stepsHtml}
+        </div>
+
+        <!-- Google Maps Button -->
+        <a
+          href="${route.mapsUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2 bg-[#1e3a5f] hover:bg-[#152945] text-white font-semibold text-sm py-3.5 px-4 rounded-xl shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+            <circle cx="12" cy="11" r="2"/>
+          </svg>
+          <span>${t.openMaps}</span>
+        </a>
+      `;
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        updateHeaderAndFooter();
+        renderCategoryFilters();
+        renderDestinations();
+        if (activeDestinationId) renderModalContent();
+      });
+    });
+
+    document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+    document.getElementById("route-modal").addEventListener("click", (e) => {
+      if (e.target.id === "route-modal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeDestinationId) closeModal();
+    });
+
+    // Initial Render
+    updateHeaderAndFooter();
+    renderCategoryFilters();
+    renderDestinations();
+  </script>
+</body>
+</html>
