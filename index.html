@@ -320,10 +320,11 @@
       fukuoka_tower: "https://www.google.com/maps/search/?api=1&query=Fukuoka+Tower",
       mojiko: "https://www.google.com/maps/search/?api=1&query=Mojiko+Retro+Kitakyushu",
       ohori_park: "https://www.google.com/maps/search/?api=1&query=Ohori+Park+Fukuoka",
-      marine_world: "https://www.google.com/maps/search/?api=1&query=Marine+World+Uminonakamichi"
+      marine_world: "https://www.google.com/maps/search/?api=1&query=Marine+World+Uminonakamichi",
+      kushida_shrine: "https://www.google.com/maps/search/?api=1&query=Kushida+Shrine+Fukuoka"
     };
 
-    // 4. Destinations & Route Data (All 10 Destinations)
+    // 4. Destinations & Route Data (All 11 Destinations)
     const DESTINATIONS = [
       {
         id: "fukuoka-airport-domestic",
@@ -390,19 +391,19 @@
       {
         id: "marine-messe-fukuoka",
         category: "shopping",
-        jpName: "マリンメッセ福岡",
+        jpName: "マリンメッセ福岡・福岡国際会議場",
         mapsUrl: DESTINATION_MAPS.marine_messe,
         name: {
-          ja: "マリンメッセ福岡",
-          en: "Marine Messe Fukuoka",
-          ko: "마린멧세 후쿠오카",
-          zh: "福岡馬林麥瑟會議中心"
+          ja: "マリンメッセ福岡 / 福岡国際会議場",
+          en: "Marine Messe Fukuoka / Int'l Congress Center",
+          ko: "마린멧세 후쿠오카 / 후쿠오카 국제회의장",
+          zh: "福岡馬林麥瑟 / 福岡國際會議場"
         },
         routes: [
           {
             id: "marine-messe-bus",
             badges: ["direct"],
-            totalTimeText: "24",
+            totalTimeText: "23–24",
             totalFareText: "¥260",
             label: {
               ja: "西鉄バス BRT・88・99",
@@ -448,12 +449,12 @@
                 type: "walk",
                 time: "1–2",
                 detail: {
-                  ja: "マリンメッセ福岡まで徒歩",
-                  en: "Walk to Marine Messe Fukuoka",
-                  ko: "마린멧세 후쿠오카까지 도보",
-                  zh: "步行至福岡馬林麥瑟會議中心"
+                  ja: "マリンメッセ福岡・福岡国際会議場まで徒歩",
+                  en: "Walk to Marine Messe Fukuoka / Int'l Congress Center",
+                  ko: "마린멧세 후쿠오카 / 국제회의장까지 도보",
+                  zh: "步行至福岡馬林麥瑟 / 福岡國際會議場"
                 },
-                jpSub: "マリンメッセ福岡"
+                jpSub: "マリンメッセ福岡・福岡国際会議場"
               }
             ]
           }
@@ -472,38 +473,38 @@
         },
         routes: [
           {
+            id: "lala-jr",
+            badges: ["fastest", "cheapest"],
+            totalTimeText: "20",
+            totalFareText: "¥200",
+            label: {
+              ja: "JR鹿児島本線",
+              en: "JR Kagoshima Line",
+              ko: "JR 가고시마 본선",
+              zh: "JR 鹿兒島本線"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { ja: "JR博多駅まで徒歩", en: "Walk to JR Hakata Station", ko: "JR 하카타역까지 도보", zh: "步行至 JR 博多站" }, jpSub: "JR博多駅" },
+              { type: "ride", line: "jr", lineName: { ja: "JR鹿児島本線", en: "JR Kagoshima Line", ko: "JR 가고시마 본선", zh: "JR 鹿兒島本線" }, time: "3", fare: "¥200" },
+              { type: "station", detail: { ja: "竹下駅", en: "Takeshita Station", ko: "타케시타역", zh: "竹下站" }, jpSub: "竹下駅" },
+              { type: "walk", time: "15", detail: { ja: "ららぽーと福岡まで徒歩", en: "Walk to LaLaport Fukuoka", ko: "라라포트 후쿠오카까지 도보", zh: "步行至 LaLaport 福岡" }, jpSub: "ららぽーと福岡" }
+            ]
+          },
+          {
             id: "lala-bus",
             badges: ["direct"],
             totalTimeText: "22",
             totalFareText: "¥240",
             label: {
               ja: "西鉄バス（系統L系列）",
-              en: "Direct Bus (Line L)",
+              en: "Direct Bus (Line L series)",
               ko: "니시테츠 버스 (L계열)",
               zh: "西鐵巴士（L系列路線）"
             },
             steps: [
-              { type: "walk", time: "2", detail: { ja: "博多駅筑紫口まで徒歩", en: "Walk to Hakata Station Chikushi Exit", ko: "하카타역 치쿠시구치까지 도보", zh: "步行至博多站筑紫口" }, jpSub: "博多駅筑紫口" },
+              { type: "walk", time: "2", detail: { ja: "博多駅筑紫口まで徒歩", en: "Walk to Hakata Station (Chikushi Gate)", ko: "하카타역 치쿠시구치까지 도보", zh: "步行至博多站筑紫口" }, jpSub: "博多駅筑紫口" },
               { type: "ride", line: "bus", lineName: { ja: "西鉄バス［系統L系列］", en: "Nishitetsu Bus [Line L series]", ko: "니시테츠 버스 [L계열]", zh: "西鐵巴士［系統L系列］" }, time: "20", fare: "¥240" },
               { type: "arrive", detail: { ja: "ららぽーと福岡", en: "LaLaport Fukuoka", ko: "라라포트 후쿠오카", zh: "LaLaport 福岡" }, jpSub: "ららぽーと福岡" }
-            ]
-          },
-          {
-            id: "lala-jr",
-            badges: ["cheapest"],
-            totalTimeText: "32",
-            totalFareText: "¥200",
-            label: {
-              ja: "JR鹿児島本線",
-              en: "JR Train",
-              ko: "JR 가고시마 본선",
-              zh: "JR 鹿兒島本線"
-            },
-            steps: [
-              { type: "walk", time: "2", detail: { ja: "JR博多駅まで徒歩", en: "Walk to JR Hakata Station", ko: "JR 하카타역까지 도보", zh: "步行至 JR 博多站" }, jpSub: "JR博多駅" },
-              { type: "ride", line: "jr", lineName: { ja: "JR鹿児島本線", en: "JR Kagoshima Main Line", ko: "JR 가고시마 본선", zh: "JR 鹿兒島本線" }, time: "15", fare: "¥200" },
-              { type: "station", detail: { ja: "竹下駅", en: "Takeshita Station", ko: "타케시타역", zh: "竹下站" }, jpSub: "竹下駅" },
-              { type: "walk", time: "15", detail: { ja: "ららぽーと福岡まで徒歩", en: "Walk to LaLaport Fukuoka", ko: "라라포트 후쿠오카까지 도보", zh: "步行至 LaLaport 福岡" }, jpSub: "ららぽーと福岡" }
             ]
           }
         ]
@@ -591,7 +592,7 @@
           {
             id: "dazaifu-train",
             badges: ["cheapest", "fastest"],
-            totalTimeText: "46",
+            totalTimeText: "50–51",
             totalFareText: "¥630",
             label: {
               ja: "地下鉄＋西鉄電車",
@@ -600,10 +601,10 @@
               zh: "地鐵＋西鐵電車"
             },
             steps: [
-              { type: "walk", time: "2", detail: { ja: "博多駅まで徒歩", en: "Walk to Hakata Station", ko: "하카타역까지 도보", zh: "步行至博多站" }, jpSub: "博多駅" },
+              { type: "walk", time: "7", detail: { ja: "博多駅まで徒歩", en: "Walk to Hakata Station", ko: "하카타역까지 도보", zh: "步行至博多站" }, jpSub: "博多駅" },
               { type: "ride", line: "nanakuma", lineName: { ja: "地下鉄七隈線 (N)", en: "Subway Nanakuma Line (N)", ko: "지하철 나나쿠마선 (N)", zh: "地鐵七隈線 (N)" }, time: "7", fare: "¥210" },
               { type: "transfer", detail: { ja: "薬院駅で乗換", en: "Transfer at Yakuin Station", ko: "야쿠인역에서 환승", zh: "於藥院站轉乘" }, jpSub: "薬院駅" },
-              { type: "ride", line: "jr", lineName: { ja: "西鉄天神大牟田線（二日市で太宰府線に乗換）", en: "Nishitetsu Tenjin-Omuta Line", ko: "니시테츠 텐진오무타선 (후츠카이치역에서 환승)", zh: "西鐵天神大牟田線（於二日市轉乘太宰府線）" }, time: "35", fare: "¥420" },
+              { type: "ride", line: "jr", lineName: { ja: "西鉄天神大牟田線（西鉄二日市駅で太宰府線に乗換）", en: "Nishitetsu Tenjin-Omuta Line (Transfer at Nishitetsu-Futsukaichi)", ko: "니시테츠 텐진오무타선 (니시테츠 후츠카이치역에서 환승)", zh: "西鐵天神大牟田線（於西鐵二日市站轉乘太宰府線）" }, time: "35", fare: "¥420" },
               { type: "station", detail: { ja: "太宰府駅", en: "Dazaifu Station", ko: "다자이후역", zh: "太宰府站" }, jpSub: "太宰府駅" },
               { type: "walk", time: "1–2", detail: { ja: "太宰府天満宮まで徒歩", en: "Walk to Dazaifu Tenmangu", ko: "다자이후 텐만구까지 도보", zh: "步行至太宰府天滿宮" }, jpSub: "太宰府天満宮" }
             ]
@@ -626,7 +627,7 @@
               zh: "※無法預約（先到先得）。"
             },
             steps: [
-              { type: "walk", time: "7", detail: { ja: "博多バスターミナル（11番のりば）", en: "Walk to Hakata Bus Terminal (Stop 11)", ko: "하카타 버스터미널 (11번 승강장)", zh: "博多巴士總站（11號乘車處）" }, jpSub: "博多バスターミナル (11番のりば)" },
+              { type: "walk", time: "7", detail: { ja: "博多バスターミナル1F（11番のりば）", en: "Walk to Hakata Bus Terminal 1F (Stop 11)", ko: "하카타 버스터미널 1층 (11번 승강장)", zh: "博多巴士總站 1F（11號乘車處）" }, jpSub: "博多バスターミナル1F (11番のりば)" },
               { type: "ride", line: "bus", lineName: { ja: "太宰府観光バス「旅人」", en: 'Dazaifu Sightseeing Bus "Tabito" 「旅人」', ko: "다자이후 관광버스 「타비토」", zh: "太宰府觀光巴士「旅人」" }, time: "40", fare: "¥800" },
               { type: "station", detail: { ja: "太宰府駅前", en: "Dazaifu Ekimae (Station Front)", ko: "다자이후역 앞", zh: "太宰府站前" }, jpSub: "太宰府駅前" },
               { type: "walk", time: "5", detail: { ja: "太宰府天満宮まで徒歩", en: "Walk to Dazaifu Tenmangu", ko: "다자이후 텐만구까지 도보", zh: "步行至太宰府天滿宮" }, jpSub: "太宰府天満宮" }
@@ -649,7 +650,7 @@
           {
             id: "tower-bus",
             badges: ["direct"],
-            totalTimeText: "42",
+            totalTimeText: "40–42",
             totalFareText: "¥260",
             label: {
               ja: "西鉄バス 306番",
@@ -658,7 +659,7 @@
               zh: "西鐵巴士 306"
             },
             steps: [
-              { type: "walk", time: "7", detail: { ja: "博多バスターミナル（6番のりば）", en: "Walk to Hakata Bus Terminal (Stop 6)", ko: "하카타 버스터미널 (6번 승강장)", zh: "博多巴士總站（6號乘車處）" }, jpSub: "博多バスターミナル (6番のりば)" },
+              { type: "walk", time: "7", detail: { ja: "博多バスターミナル1F（6番のりば）", en: "Walk to Hakata Bus Terminal 1F (Stop 6)", ko: "하카타 버스터미널 1층 (6번 승강장)", zh: "博多巴士總站 1F（6號乘車處）" }, jpSub: "博多バスターミナル1F (6番のりば)" },
               { type: "ride", line: "bus", lineName: { ja: "西鉄バス［306］", en: "Nishitetsu Bus [306]", ko: "니시테츠 버스 [306]", zh: "西鐵巴士［306］" }, time: "30", fare: "¥260" },
               { type: "station", detail: { ja: "福岡タワー南口（TNC放送会館前）", en: "Fukuoka Tower South Exit (TNC Broadcasting Hall)", ko: "후쿠오카 타워 남쪽 출구 (TNC 방송회관 앞)", zh: "福岡塔南口（TNC 放送會館前）" }, jpSub: "福岡タワー南口(TNC放送会館前)" },
               { type: "walk", time: "3–5", detail: { ja: "福岡タワーまで徒歩", en: "Walk to Fukuoka Tower", ko: "후쿠오카 타워까지 도보", zh: "步行至福岡塔" }, jpSub: "福岡タワー" }
@@ -717,6 +718,24 @@
               { type: "station", detail: { ja: "門司港駅", en: "Mojiko Station", ko: "모지코역", zh: "門司港站" }, jpSub: "門司港駅" },
               { type: "walk", time: "1", detail: { ja: "門司港エリアまで徒歩", en: "Walk to Mojiko Retro area", ko: "모지코까지 도보", zh: "步行至門司港" }, jpSub: "門司港" }
             ]
+          },
+          {
+            id: "mojiko-kirameki",
+            badges: ["direct"],
+            totalTimeText: "83",
+            totalFareText: "¥2,330~",
+            label: {
+              ja: "JR特急きらめき（直通）",
+              en: "Limited Express Kirameki (Direct)",
+              ko: "JR 특급 키라메키 (직통)",
+              zh: "JR 特急閃耀號 Kirameki（直達）"
+            },
+            steps: [
+              { type: "walk", time: "2", detail: { ja: "JR博多駅まで徒歩", en: "Walk to JR Hakata Station", ko: "JR 하카타역까지 도보", zh: "步行至 JR 博多站" }, jpSub: "JR博多駅" },
+              { type: "ride", line: "sonic", lineName: { ja: "JR特急きらめき（自由席）", en: "JR Limited Express Kirameki (Unreserved)", ko: "JR 특급 키라메키 (자유석)", zh: "JR 特急閃耀號 Kirameki（自由席）" }, time: "80", fare: "¥2,330~" },
+              { type: "station", detail: { ja: "門司港駅", en: "Mojiko Station", ko: "모지코역", zh: "門司港站" }, jpSub: "門司港駅" },
+              { type: "walk", time: "1", detail: { ja: "門司港エリアまで徒歩", en: "Walk to Mojiko Retro area", ko: "모지코까지 도보", zh: "步行至門司港" }, jpSub: "門司港" }
+            ]
           }
         ]
       },
@@ -767,7 +786,7 @@
           {
             id: "marine-jr",
             badges: [],
-            totalTimeText: "36",
+            totalTimeText: "38",
             totalFareText: "¥610",
             label: {
               ja: "JR線",
@@ -782,6 +801,38 @@
               { type: "ride", line: "jr", lineName: { ja: "JR線（香椎線）", en: "JR Train (Kashii Line)", ko: "JR 열차", zh: "JR 電車" }, time: "20", fare: "¥340" },
               { type: "station", detail: { ja: "海ノ中道駅", en: "Uminonakamichi Station", ko: "우미노나카미치역", zh: "海之中道站" }, jpSub: "海ノ中道駅" },
               { type: "walk", time: "5", detail: { ja: "マリンワールドまで徒歩", en: "Walk to Marine World", ko: "마린월드까지 도보", zh: "步行至海洋世界" }, jpSub: "マリンワールド 海の中道" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "kushida-shrine",
+        category: "sightseeing",
+        jpName: "櫛田神社",
+        mapsUrl: DESTINATION_MAPS.kushida_shrine,
+        name: {
+          ja: "櫛田神社",
+          en: "Kushida Shrine",
+          ko: "구시다 신사",
+          zh: "櫛田神社"
+        },
+        routes: [
+          {
+            id: "kushida-subway",
+            badges: ["direct"],
+            totalTimeText: "10",
+            totalFareText: "¥210",
+            label: {
+              ja: "地下鉄七隈線",
+              en: "Subway Nanakuma Line",
+              ko: "지하철 나나쿠마선",
+              zh: "地鐵七隈線"
+            },
+            steps: [
+              { type: "walk", time: "7", detail: { ja: "博多駅まで徒歩", en: "Walk to Hakata Station", ko: "하카타역까지 도보", zh: "步行至博多站" }, jpSub: "博多駅" },
+              { type: "ride", line: "nanakuma", lineName: { ja: "地下鉄七隈線 (N)", en: "Subway Nanakuma Line (N)", ko: "지하철 나나쿠마선 (N)", zh: "地鐵七隈線 (N)" }, time: "1", fare: "¥210" },
+              { type: "station", detail: { ja: "櫛田神社前駅", en: "Kushida Shrine Station", ko: "구시다 신사 앞역", zh: "櫛田神社前站" }, jpSub: "櫛田神社前駅" },
+              { type: "walk", time: "2", detail: { ja: "櫛田神社まで徒歩", en: "Walk to Kushida Shrine", ko: "구시다 신사까지 도보", zh: "步行至櫛田神社" }, jpSub: "櫛田神社" }
             ]
           }
         ]
