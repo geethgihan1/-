@@ -6,18 +6,12 @@
   <title>TKP Sunlife Hotel | Transit Guide</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans JP/KR/TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            navy: '#1e3a5f',
-            navyDark: '#152945',
             kuko: '#f07e19',
             nanakuma: '#009c6d',
             jr: '#2563eb',
@@ -26,7 +20,13 @@
             bus: '#475569',
           },
           fontFamily: {
-            sans: ['Inter', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans TC', 'sans-serif'],
+            // Instant-loading native system font stack for JP, EN, KO, and ZH (0ms font download)
+            sans: [
+              'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"',
+              '"Hiragino Sans"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic"',
+              '"Apple SD Gothic Neo"', '"Malgun Gothic"',
+              '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif'
+            ],
           }
         }
       }
@@ -34,127 +34,159 @@
   </script>
 
   <style>
-    /* Hide scrollbars cleanly for horizontal pill rows */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Smooth modal animation */
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    /* Lightweight 120ms modal transition */
+    @keyframes quickFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .animate-modal {
-      animation: modalFadeIn 0.22s ease-out forwards;
+      animation: quickFade 0.14s ease-out forwards;
     }
 
-    /* Timeline connector line */
+    /* Clean solid connector line for route steps */
     .timeline-step:not(:last-child)::before {
       content: '';
       position: absolute;
-      left: 15px;
-      top: 34px;
+      left: 17px;
+      top: 36px;
       bottom: -10px;
       width: 2px;
       background-color: #e2e8f0;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-900 antialiased min-h-screen flex flex-col">
 
-  <!-- Sticky Top Header -->
-  <header class="sticky top-0 z-40 bg-[#1e3a5f] text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <!-- Hotel Branding -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-          <!-- Hotel / Pin Icon -->
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4a2 2 0 012-2h2a2 2 0 012 2v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight" id="ui-hotel-name">TKPサンライフホテル</h1>
-          <p class="text-[11px] sm:text-xs text-slate-200 leading-tight" id="ui-hotel-subtitle">周辺アクセスガイド • Hakata, Fukuoka</p>
+  <!-- High-Visibility Top Header & Highlighted Language Bar -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white border-b-2 border-amber-400 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <!-- Hotel Brand -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-black text-sm shrink-0 shadow-sm">
+            TKP
+          </div>
+          <div class="truncate">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate" id="ui-hotel-name">TKPサンライフホテル</h1>
+            <p class="text-[11px] text-slate-300 truncate" id="ui-hotel-subtitle">周辺アクセスガイド • Hakata, Fukuoka</p>
+          </div>
         </div>
       </div>
 
-      <!-- 4-Language Switcher Pill Toggle (Order: Japanese, English, Korean, Chinese) -->
-      <div class="inline-flex bg-white/10 p-1 rounded-full self-start sm:self-auto" role="group" aria-label="Language switcher">
-        <button data-lang="ja" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150">JP</button>
-        <button data-lang="en" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150">EN</button>
-        <button data-lang="ko" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150">KO</button>
-        <button data-lang="zh" class="lang-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-150">ZH</button>
+      <!-- Highlighted 4-Language Selector Box (JP / EN / KO / ZH) -->
+      <div class="bg-slate-800/95 border border-amber-400/70 rounded-2xl p-1.5 flex items-center justify-between sm:justify-start gap-1.5 shadow-inner" role="group" aria-label="Language switcher">
+        <div class="hidden sm:flex items-center gap-1 pl-2 pr-1 text-[11px] font-bold text-amber-300 uppercase tracking-wider shrink-0">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path stroke-linecap="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+          </svg>
+          <span>Language</span>
+        </div>
+        <div class="grid grid-cols-4 sm:flex items-center gap-1 w-full sm:w-auto">
+          <button data-lang="ja" class="lang-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold text-center transition-all duration-100">
+            日本語
+          </button>
+          <button data-lang="en" class="lang-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold text-center transition-all duration-100">
+            English
+          </button>
+          <button data-lang="ko" class="lang-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold text-center transition-all duration-100">
+            한국어
+          </button>
+          <button data-lang="zh" class="lang-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold text-center transition-all duration-100">
+            中文
+          </button>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7">
-    <!-- Hero Helper Banner -->
-    <div class="mb-5 bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900" id="ui-hero-title">どちらへ行かれますか？</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5" id="ui-hero-desc">目的地カードをタップすると、所要時間・運賃・乗り場までのルートをご確認いただけます。</p>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-6">
+
+    <!-- Fast Command Bar: Title + Search + Fare Notice -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-md mb-1.5">
+            <span>●</span>
+            <span>HAKATAEKI-HIGASHI • 博多駅東</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight" id="ui-hero-title">どちらへ行かれますか？</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5" id="ui-hero-desc">目的地カードをタップすると、所要時間・運賃・乗り場までのルートをご確認いただけます。</p>
+        </div>
+
+        <!-- Instant Search Input -->
+        <div class="w-full md:w-80 shrink-0">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="目的地や路線を検索..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600 transition-colors"
+            />
+            <button id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 items-center justify-center text-xs font-bold" aria-label="Clear search">✕</button>
+          </div>
+        </div>
       </div>
-      <div class="flex items-center gap-2 text-xs text-slate-600 bg-slate-100 px-3 py-2 rounded-xl shrink-0">
-        <svg class="w-4 h-4 text-[#1e3a5f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
-          <circle cx="12" cy="11" r="2" />
+
+      <!-- Fare Disclaimer Strip -->
+      <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-start sm:items-center gap-2 text-[11px] sm:text-xs text-amber-800 bg-amber-50/80 px-3 py-2 rounded-xl border border-amber-200/70">
+        <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
         </svg>
-        <span>Hakataeki-higashi, Fukuoka</span>
+        <span id="ui-fare-disclaimer">※表示されている運賃や所要時間は目安であり、改定や交通状況により変更される場合があります。</span>
       </div>
-    </div>
+    </section>
 
-    <!-- Fare Disclaimer Banner -->
-    <div class="mb-5 bg-amber-50/90 border border-amber-200/80 rounded-xl px-4 py-2.5 flex items-start sm:items-center gap-2.5 text-xs text-amber-900">
-      <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-      </svg>
-      <span id="ui-fare-disclaimer" class="font-medium">※表示されている運賃や所要時間は目安であり、改定や交通状況により変更される場合があります。</span>
-    </div>
-
-    <!-- Category Filter Pills -->
-    <div class="mb-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+    <!-- Category Tabs -->
+    <div class="mb-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
       <!-- Rendered dynamically by JS -->
     </div>
 
-    <!-- Destination Card Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="destination-grid">
+    <!-- Clean Wayfinding Destination Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="destination-grid">
       <!-- Rendered dynamically by JS -->
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="mt-8 bg-white border-t border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-5 text-center sm:text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
-      <div>
-        <span class="font-semibold text-slate-700" id="ui-footer-updated">最終更新: 2026年12月</span>
-        <span class="mx-1.5">•</span>
-        <span id="ui-footer-hotel">TKP Sunlife Hotel (TKPサンライフホテル)</span>
+  <!-- Compact Footer -->
+  <footer class="mt-10 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold" id="ui-footer-updated">最終更新: 2026年12月</span>
+        <span class="font-semibold text-slate-700" id="ui-footer-hotel">TKP Sunlife Hotel (TKPサンライフホテル)</span>
       </div>
       <p id="ui-footer-note">※運賃・時刻は変更される場合があります。ご出発前に最新情報をご確認ください。</p>
     </div>
   </footer>
 
-  <!-- Route Detail Modal -->
-  <div id="route-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-0 sm:p-4" aria-modal="true" role="dialog">
-    <div class="bg-white w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[88vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-modal">
+  <!-- Fast Wayfinding Route Modal -->
+  <div id="route-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 p-0 sm:p-4" aria-modal="true" role="dialog">
+    <div class="bg-white w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[88vh] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-modal border border-slate-200">
+
       <!-- Modal Header -->
-      <div class="bg-[#1e3a5f] text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-start justify-between gap-4 shrink-0 border-b-2 border-amber-400">
         <div>
-          <span id="modal-category-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full mb-1.5">Category</span>
-          <h3 id="modal-title" class="text-lg sm:text-xl font-bold leading-snug">Destination</h3>
-          <p id="modal-jp-subtitle" class="text-xs text-slate-200 mt-0.5">日本語名</p>
+          <span id="modal-category-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-md mb-1.5">Category</span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold leading-snug">Destination</h3>
+          <p class="text-xs text-slate-300 font-medium mt-0.5" id="modal-jp-subtitle">日本語名</p>
         </div>
-        <button id="modal-close-btn" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors shrink-0" aria-label="Close">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="modal-close-btn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center transition-colors shrink-0" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <!-- Route Option Tabs (Shown when >1 route) -->
-      <div id="modal-tabs-container" class="px-5 pt-4 pb-2 bg-slate-50 border-b border-slate-200 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
+      <div id="modal-tabs-container" class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex gap-2 overflow-x-auto no-scrollbar shrink-0">
         <!-- Rendered by JS -->
       </div>
 
@@ -839,25 +871,52 @@
       }
     ];
 
+    // Search Placeholders & Empty State Translations
+    const EXTRA_UI = {
+      ja: { searchPlaceholder: "目的地や路線を検索...", noResults: "一致する目的地が見つかりませんでした。", resetFilter: "すべて表示" },
+      en: { searchPlaceholder: "Search destination or line...", noResults: "No matching destinations found.", resetFilter: "Show All" },
+      ko: { searchPlaceholder: "목적지 또는 노선 검색...", noResults: "일치하는 목적지가 없습니다.", resetFilter: "전체 보기" },
+      zh: { searchPlaceholder: "搜尋目的地或路線...", noResults: "找不到符合的目的地。", resetFilter: "顯示全部" }
+    };
+
+    // Category Visual Themes (Wayfinding Color Stripes)
+    const CATEGORY_META = {
+      all: { stripe: "#0f172a", pill: "bg-slate-100 text-slate-700" },
+      airport: { stripe: "#f07e19", pill: "bg-orange-50 text-orange-800 border border-orange-200" },
+      sightseeing: { stripe: "#0d9488", pill: "bg-teal-50 text-teal-800 border border-teal-200" },
+      shopping: { stripe: "#2563eb", pill: "bg-blue-50 text-blue-800 border border-blue-200" },
+      daytrips: { stripe: "#0284c7", pill: "bg-sky-50 text-sky-800 border border-sky-200" }
+    };
+
     // App State (Default: Japanese)
     let currentLang = "ja";
     let currentCategory = "all";
+    let searchQuery = "";
     let activeDestinationId = null;
     let activeRouteIndex = 0;
 
-    // SVG Icons Helper
+    // Lightweight SVG Icons
     const ICONS = {
       walk: `<svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l2-5 3 2 1 3M10 10l2-1 3 3 2 1M11 10l-2 4"/></svg>`,
       train: `<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path stroke-linecap="round" d="M5 11h14M9 17l-2 3M15 17l2 3"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>`,
       bus: `<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path stroke-linecap="round" d="M4 11h16M7 17v2M17 17v2"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>`,
-      transfer: `<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>`,
-      pin: `<svg class="w-4 h-4 text-[#1e3a5f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>`
+      transfer: `<svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>`,
+      pin: `<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>`
     };
 
-    // Helper: Parse numeric value for card summary
-    function parseMinTime(dest) {
-      return Math.min(...dest.routes.map(r => parseInt(r.totalTimeText, 10) || 999));
+    function getFastestTimeText(dest) {
+      let bestRoute = dest.routes[0];
+      let minVal = Infinity;
+      for (const r of dest.routes) {
+        const val = parseInt(r.totalTimeText, 10) || 999;
+        if (val < minVal) {
+          minVal = val;
+          bestRoute = r;
+        }
+      }
+      return bestRoute.totalTimeText;
     }
+
     function parseMinFare(dest) {
       let best = dest.routes[0];
       let bestVal = Infinity;
@@ -871,10 +930,19 @@
       return best.totalFareText;
     }
 
+    function getDistinctRouteLabels(dest) {
+      return dest.routes.map(r => {
+        const rideStep = r.steps.find(s => s.type === "ride");
+        const lineKey = rideStep ? rideStep.line : "bus";
+        const color = (LINE_STYLES[lineKey] || LINE_STYLES.bus).bg;
+        return { label: r.label[currentLang], color };
+      });
+    }
+
     function getBadgeStyle(badge) {
-      if (badge === "fastest") return "bg-amber-100 text-amber-800 border border-amber-200";
-      if (badge === "cheapest") return "bg-emerald-100 text-emerald-800 border border-emerald-200";
-      if (badge === "direct") return "bg-sky-100 text-sky-800 border border-sky-200";
+      if (badge === "fastest") return "bg-amber-100 text-amber-900 border border-amber-300";
+      if (badge === "cheapest") return "bg-emerald-100 text-emerald-900 border border-emerald-300";
+      if (badge === "direct") return "bg-sky-100 text-sky-900 border border-sky-300";
       return "bg-slate-100 text-slate-700";
     }
 
@@ -886,9 +954,10 @@
       return badge;
     }
 
-    // Update static UI strings & active language button
+    // Highlighted Language Buttons & Static UI Update
     function updateHeaderAndFooter() {
       const t = UI_TEXT[currentLang];
+      const extra = EXTRA_UI[currentLang];
       document.documentElement.lang = currentLang;
       document.getElementById("ui-hotel-name").textContent = t.hotelName;
       document.getElementById("ui-hotel-subtitle").textContent = t.hotelSubtitle;
@@ -897,16 +966,17 @@
       document.getElementById("ui-fare-disclaimer").textContent = t.fareDisclaimer;
       document.getElementById("ui-footer-updated").textContent = t.lastUpdated;
       document.getElementById("ui-footer-note").textContent = t.footerNote;
+      document.getElementById("search-input").placeholder = extra.searchPlaceholder;
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
         const isActive = btn.dataset.lang === currentLang;
         btn.className = isActive
-          ? "lang-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#1e3a5f] shadow-sm transition-all duration-150"
-          : "lang-btn px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-white transition-all duration-150";
+          ? "lang-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-black text-center bg-amber-400 text-slate-950 ring-2 ring-white shadow-md transition-all duration-100"
+          : "lang-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold text-center bg-slate-700/70 text-slate-100 hover:bg-slate-700 hover:text-white border border-slate-600 transition-all duration-100";
       });
     }
 
-    // Render Category Pills
+    // Fast Category Tabs
     function renderCategoryFilters() {
       const t = UI_TEXT[currentLang];
       const container = document.getElementById("category-filters");
@@ -914,16 +984,23 @@
 
       container.innerHTML = cats.map(cat => {
         const active = cat === currentCategory;
+        const count = cat === "all"
+          ? DESTINATIONS.length
+          : DESTINATIONS.filter(d => d.category === cat).length;
+
         return `
           <button
             data-cat="${cat}"
-            class="cat-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 border ${
+            class="cat-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors border ${
               active
-                ? "bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-sm"
-                : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
             }"
           >
-            ${t.categories[cat]}
+            <span>${t.categories[cat]}</span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded-md font-extrabold ${
+              active ? "bg-amber-400 text-slate-950" : "bg-slate-100 text-slate-500"
+            }">${count}</span>
           </button>
         `;
       }).join("");
@@ -937,49 +1014,101 @@
       });
     }
 
-    // Render Destination Cards
+    // Fast-Rendering Wayfinding Board Cards (2-Column Horizontal Layout)
     function renderDestinations() {
       const t = UI_TEXT[currentLang];
+      const extra = EXTRA_UI[currentLang];
       const grid = document.getElementById("destination-grid");
-      const list = currentCategory === "all"
-        ? DESTINATIONS
-        : DESTINATIONS.filter(d => d.category === currentCategory);
+      const q = searchQuery.trim().toLowerCase();
 
-      grid.innerHTML = list.map(dest => {
-        const minTime = parseMinTime(dest);
+      const list = DESTINATIONS.filter(d => {
+        const matchesCat = currentCategory === "all" || d.category === currentCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+
+        const inNames = Object.values(d.name).some(n => n.toLowerCase().includes(q)) || d.jpName.toLowerCase().includes(q);
+        const inRoutes = d.routes.some(r => Object.values(r.label).some(l => l.toLowerCase().includes(q)));
+        return inNames || inRoutes;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="text-sm font-semibold text-slate-500 mb-3">${extra.noResults}</p>
+            <button id="reset-search-btn" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">
+              ${extra.resetFilter}
+            </button>
+          </div>
+        `;
+        document.getElementById("reset-search-btn").addEventListener("click", () => {
+          searchQuery = "";
+          currentCategory = "all";
+          document.getElementById("search-input").value = "";
+          document.getElementById("clear-search-btn").classList.add("hidden");
+          renderCategoryFilters();
+          renderDestinations();
+        });
+        return;
+      }
+
+      grid.innerHTML = list.map((dest, index) => {
+        const fastestTime = getFastestTimeText(dest);
         const minFare = parseMinFare(dest);
         const routeCount = t.routesCount(dest.routes.length);
+        const meta = CATEGORY_META[dest.category] || CATEGORY_META.all;
+        const routeChips = getDistinctRouteLabels(dest);
+        const stationNum = String(index + 1).padStart(2, "0");
+
+        const chipsHtml = routeChips.map(c => `
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${c.color}"></span>
+            <span class="truncate max-w-[150px]">${c.label}</span>
+          </span>
+        `).join("");
 
         return `
           <button
             data-id="${dest.id}"
-            class="dest-card group text-left bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-md hover:border-[#1e3a5f]/40 transition-all duration-200 flex flex-col justify-between gap-4"
+            style="border-left: 5px solid ${meta.stripe}"
+            class="dest-card group text-left bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:border-slate-400 hover:shadow-md transition-all duration-100 flex items-center justify-between gap-3"
           >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+            <!-- Left Info Column -->
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="text-[11px] font-black text-slate-400 font-mono">#${stationNum}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${meta.pill}">
                   ${t.categories[dest.category]}
                 </span>
-                <span class="text-[11px] font-medium text-slate-400">
-                  ${routeCount}
+                <span class="text-[11px] font-semibold text-slate-400">
+                  • ${routeCount}
                 </span>
               </div>
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[#1e3a5f] transition-colors leading-snug">
+
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors leading-snug truncate">
                 ${dest.name[currentLang]}
               </h3>
-              <p class="text-xs text-slate-500 mt-1">${dest.jpName}</p>
+
+              <p class="text-xs text-slate-500 font-medium truncate mt-0.5">
+                ${dest.jpName}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mt-2.5">
+                ${chipsHtml}
+              </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm">
-              <div class="flex items-center gap-1.5 text-slate-700 font-semibold">
-                <svg class="w-4 h-4 text-[#1e3a5f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>
-                </svg>
-                <span>${t.approx}${minTime}${t.min}</span>
+            <!-- Right Wayfinding Readout Box -->
+            <div class="shrink-0 flex items-center gap-2.5 pl-3 border-l border-slate-100">
+              <div class="text-right">
+                <div class="text-sm sm:text-base font-black text-slate-900 whitespace-nowrap">
+                  ${t.approx}${fastestTime}<span class="text-xs font-bold ml-0.5">${t.min}</span>
+                </div>
+                <div class="text-sm font-extrabold text-teal-700 whitespace-nowrap mt-0.5">
+                  ${minFare}
+                </div>
               </div>
-              <div class="flex items-center gap-1.5 font-bold text-[#1e3a5f]">
-                <span>${minFare}</span>
-                <svg class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 group-hover:text-[#1e3a5f] transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <div class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-slate-900 text-slate-600 group-hover:text-amber-400 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                 </svg>
               </div>
@@ -993,7 +1122,6 @@
       });
     }
 
-    // Open Route Detail Modal
     function openModal(destId) {
       activeDestinationId = destId;
       activeRouteIndex = 0;
@@ -1012,7 +1140,6 @@
       activeDestinationId = null;
     }
 
-    // Render Modal Tabs & Step-by-Step Timeline
     function renderModalContent() {
       const dest = DESTINATIONS.find(d => d.id === activeDestinationId);
       if (!dest) return;
@@ -1022,7 +1149,6 @@
       document.getElementById("modal-title").textContent = dest.name[currentLang];
       document.getElementById("modal-jp-subtitle").textContent = dest.jpName;
 
-      // Tabs
       const tabsContainer = document.getElementById("modal-tabs-container");
       if (dest.routes.length > 1) {
         tabsContainer.classList.remove("hidden");
@@ -1031,13 +1157,17 @@
           return `
             <button
               data-ridx="${idx}"
-              class="route-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition-all border ${
+              class="route-tab text-left min-w-[155px] px-3 py-2 rounded-xl transition-colors border ${
                 isSelected
-                  ? "bg-[#1e3a5f] text-white border-[#1e3a5f] shadow-sm"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
+                  ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
               }"
             >
-              ${t.optionLabel} ${idx + 1}: ${r.label[currentLang]}
+              <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase ${isSelected ? "text-amber-300" : "text-slate-400"}">
+                <span>${t.optionLabel} ${idx + 1}</span>
+                <span>${t.approx}${r.totalTimeText}${t.min} • ${r.totalFareText}</span>
+              </div>
+              <div class="text-xs font-bold mt-0.5 truncate">${r.label[currentLang]}</div>
             </button>
           `;
         }).join("");
@@ -1054,30 +1184,34 @@
 
       const route = dest.routes[activeRouteIndex];
       const badgesHtml = (route.badges || []).map(b => `
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${getBadgeStyle(b)}">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-extrabold ${getBadgeStyle(b)}">
           ${getBadgeLabel(b)}
         </span>
       `).join("");
 
       const noteHtml = route.note ? `
-        <div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">
-          ${route.note[currentLang]}
+        <div class="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-semibold">
+          ⚠️ ${route.note[currentLang]}
         </div>
       ` : "";
 
       const stepsHtml = route.steps.map(step => {
         if (step.type === "walk") {
           return `
-            <div class="timeline-step relative flex items-start gap-3.5 pb-5">
-              <div class="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 z-10">
+            <div class="timeline-step relative flex items-start gap-3.5 pb-4">
+              <div class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center shrink-0 z-10">
                 ${ICONS.walk}
               </div>
-              <div class="pt-0.5">
-                <div class="text-sm font-semibold text-slate-800">${step.detail[currentLang]}</div>
-                <div class="text-xs text-slate-500 mt-0.5">${step.jpSub}</div>
-                <span class="inline-block mt-1 text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">
-                  ${t.walk} ${step.time}${t.min}
-                </span>
+              <div class="flex-1 bg-slate-50 rounded-xl border border-slate-200 p-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-bold text-slate-900">${step.detail[currentLang]}</span>
+                  <span class="text-[11px] font-extrabold bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded-md">
+                    ${t.walk} ${step.time}${t.min}
+                  </span>
+                </div>
+                <div class="mt-1 text-xs font-bold text-slate-700">
+                  <span class="inline-block text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded mr-1">JP</span>${step.jpSub}
+                </div>
               </div>
             </div>
           `;
@@ -1086,17 +1220,17 @@
           const style = LINE_STYLES[step.line] || LINE_STYLES.bus;
           const isBus = step.line === "bus";
           return `
-            <div class="timeline-step relative flex items-start gap-3.5 pb-5">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 z-10 shadow-sm" style="background:${style.bg}">
+            <div class="timeline-step relative flex items-start gap-3.5 pb-4">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 z-10" style="background:${style.bg}">
                 ${isBus ? ICONS.bus : ICONS.train}
               </div>
-              <div class="pt-0.5 flex-1">
-                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg shadow-sm" style="background:${style.bg}; color:${style.text}">
+              <div class="flex-1 bg-white rounded-xl border border-slate-200 p-3" style="border-left: 4px solid ${style.bg}">
+                <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-md" style="background:${style.bg}; color:${style.text}">
                   ${step.lineName[currentLang]}
                 </span>
-                <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs font-semibold text-slate-700">
+                <div class="flex flex-wrap items-center gap-2 mt-2 text-xs font-bold text-slate-800">
                   <span class="bg-slate-100 px-2 py-0.5 rounded-md">${t.ride} ${step.time}${t.min}</span>
-                  <span class="bg-slate-100 px-2 py-0.5 rounded-md text-[#1e3a5f]">${step.fare}</span>
+                  <span class="bg-teal-50 text-teal-900 border border-teal-200 px-2 py-0.5 rounded-md">${step.fare}</span>
                 </div>
               </div>
             </div>
@@ -1104,68 +1238,66 @@
         }
         if (step.type === "transfer") {
           return `
-            <div class="timeline-step relative flex items-start gap-3.5 pb-5">
-              <div class="w-8 h-8 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 z-10">
+            <div class="timeline-step relative flex items-start gap-3.5 pb-4">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0 z-10">
                 ${ICONS.transfer}
               </div>
-              <div class="pt-0.5">
-                <span class="text-[11px] font-bold uppercase tracking-wide text-amber-700">${t.transfer}</span>
-                <div class="text-sm font-semibold text-slate-800">${step.detail[currentLang]}</div>
-                <div class="text-xs text-slate-500 mt-0.5">${step.jpSub}</div>
+              <div class="flex-1 bg-amber-50 rounded-xl border border-amber-200 p-3">
+                <span class="text-[10px] font-extrabold uppercase text-amber-800">${t.transfer}</span>
+                <div class="text-sm font-bold text-slate-900">${step.detail[currentLang]}</div>
+                <div class="mt-1 text-xs font-bold text-amber-950">
+                  <span class="inline-block text-[10px] bg-amber-200 px-1.5 py-0.5 rounded mr-1">JP</span>${step.jpSub}
+                </div>
               </div>
             </div>
           `;
         }
         return `
-          <div class="timeline-step relative flex items-start gap-3.5 pb-4">
-            <div class="w-8 h-8 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center shrink-0 z-10">
+          <div class="timeline-step relative flex items-start gap-3.5 pb-1">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shrink-0 z-10">
               ${ICONS.pin}
             </div>
-            <div class="pt-0.5">
-              <div class="text-sm font-bold text-slate-900">${step.detail[currentLang]}</div>
-              <div class="text-xs text-slate-500 mt-0.5">${step.jpSub}</div>
+            <div class="flex-1 bg-slate-50 rounded-xl border-2 border-slate-300 p-3">
+              <div class="text-sm font-extrabold text-slate-900">${step.detail[currentLang]}</div>
+              <div class="mt-1 text-xs font-bold text-slate-800">
+                <span class="inline-block text-[10px] bg-slate-200 px-1.5 py-0.5 rounded mr-1">JP</span>${step.jpSub}
+              </div>
             </div>
           </div>
         `;
       }).join("");
 
       document.getElementById("modal-body").innerHTML = `
-        <!-- Summary Header -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Summary Bar -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-5">
             <div>
-              <div class="text-[11px] font-medium text-slate-500">${t.totalTime}</div>
-              <div class="text-xl font-bold text-slate-900">${t.approx}${route.totalTimeText}${t.min}</div>
+              <div class="text-[11px] font-bold text-slate-500">${t.totalTime}</div>
+              <div class="text-xl font-black text-slate-900">${t.approx}${route.totalTimeText}<span class="text-xs font-bold ml-0.5">${t.min}</span></div>
             </div>
             <div class="h-8 w-px bg-slate-200"></div>
             <div>
-              <div class="text-[11px] font-medium text-slate-500">${t.totalFare}</div>
-              <div class="text-xl font-bold text-[#1e3a5f]">${route.totalFareText}</div>
+              <div class="text-[11px] font-bold text-slate-500">${t.totalFare}</div>
+              <div class="text-xl font-black text-teal-700">${route.totalFareText}</div>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5">${badgesHtml}</div>
         </div>
 
-        <!-- Fare Disclaimer Note inside Modal -->
-        <div class="mb-4 px-3 py-2 rounded-xl bg-amber-50/90 border border-amber-200/80 text-[11px] text-amber-900 font-medium flex items-start gap-1.5">
-          <svg class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-          </svg>
-          <span>${t.fareDisclaimer}</span>
+        <!-- Fare Disclaimer -->
+        <div class="mb-3.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-medium">
+          ${t.fareDisclaimer}
         </div>
 
         ${noteHtml}
 
-        <!-- Tip Banner -->
-        <p class="text-[11px] text-slate-500 mb-4 flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 16v-4M12 8h.01"/>
-          </svg>
-          <span>${t.showStaffNote}</span>
+        <!-- Staff Tip -->
+        <p class="text-[11px] font-medium text-slate-500 mb-3.5">
+          💡 ${t.showStaffNote}
         </p>
 
-        <!-- Vertical Step-by-Step Timeline -->
-        <div class="pl-0.5 mb-5">
+        <!-- Steps -->
+        <div class="mb-5">
           ${stepsHtml}
         </div>
 
@@ -1174,9 +1306,9 @@
           href="${dest.mapsUrl}"
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full inline-flex items-center justify-center gap-2 bg-[#1e3a5f] hover:bg-[#152945] text-white font-semibold text-sm py-3.5 px-4 rounded-xl shadow-sm transition-colors"
+          class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-sm transition-colors"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
             <circle cx="12" cy="11" r="2"/>
           </svg>
@@ -1194,6 +1326,29 @@
         renderDestinations();
         if (activeDestinationId) renderModalContent();
       });
+    });
+
+    const searchInputEl = document.getElementById("search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim().length > 0) {
+        clearSearchBtn.classList.remove("hidden");
+        clearSearchBtn.classList.add("flex");
+      } else {
+        clearSearchBtn.classList.add("hidden");
+        clearSearchBtn.classList.remove("flex");
+      }
+      renderDestinations();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInputEl.value = "";
+      clearSearchBtn.classList.add("hidden");
+      clearSearchBtn.classList.remove("flex");
+      renderDestinations();
     });
 
     document.getElementById("modal-close-btn").addEventListener("click", closeModal);
